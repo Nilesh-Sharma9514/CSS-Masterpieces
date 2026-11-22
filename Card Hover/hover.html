@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Hover</title>
+    <style>
+        body{
+            background-color:#1F211E;
+        }
+        #container{
+            border-radius:10px;
+            width:100%;
+            height:97vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        #card-box{
+            width:80%;
+            height:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            border-radius:5px;
+        }
+
+
+        #car1{
+            width:35%;
+            height:100%;
+            background-image:url("./car1.webp");
+            background-repeat:no-repeat;
+            background-position:center;
+            background-size:cover;
+            border-radius:5px;
+        }
+
+        #car2{
+            border:1px solid #1F211E;
+            width:35%;
+            height:100%;
+            background-image:url("./car3.webp");
+             background-repeat:no-repeat;
+            background-position:center;
+            background-size:cover;
+             border-radius:5px;
+        }
+
+        #car3{
+            width:35%;
+            height:100%;
+            background-image:url("./car2.webp");
+            background-repeat:no-repeat;
+            background-position:center;
+            background-size:cover;
+             border-radius:5px;
+        }
+
+        #car1:hover{
+          transition-duration:0.2s;
+          width:90%;
+        }
+
+
+         #car2:hover{
+           transition-duration:0.2s;
+          width:90%;
+        }
+
+
+         #car3:hover{
+           transition-duration:0.2s;
+          width:90%;
+        }
+
+
+        
+
+    </style>
+</head>
+<body>
+    <div id="container">
+         <div id="card-box">
+             <div id="car1"></div>
+             <div id="car2"></div>
+             <div id="car3"></div>
+         </div>
+    </div>
+</body>
+</html>

@@ -11,3 +11,4 @@
 8. Shoe Card/Shoe Card.html - Experience how a shoe card looks with shoes on top.
 9. Cook Easy/Cook Easy.html - Created a Food Lovers Homepage using CSS flexbox.
 10. Profile Page/Profile.html - Created a Profile Page with CSS Flexbox.
+11. Card Hover/hover.html - Experience how image enlarges on hovering them inside a flexbox.
