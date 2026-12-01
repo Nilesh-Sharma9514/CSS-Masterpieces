@@ -12,3 +12,4 @@
 9. Cook Easy/Cook Easy.html - Created a Food Lovers Homepage using CSS flexbox.
 10. Profile Page/Profile.html - Created a Profile Page with CSS Flexbox.
 11. Card Hover/hover.html - Experience how image enlarges on hovering them inside a flexbox.
+12. ToDo List Project.html - Created a ToDo List using HTML CSS JS with add and delete item functionality using DOM.
