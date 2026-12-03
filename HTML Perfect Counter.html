@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Counter</title>
+</head>
+<body>
+    <h1 id="counter"></h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+</body>
+<script>
+   let count=0; //Already count is set to value 0
+   let message; //Creates a message variable later to be accessible.
+   document.getElementById('counter').innerHTML=0; // sets visible HTML to 0
+   document.getElementById('start').addEventListener('click',function(){
+       message=setInterval(function(){
+             count++; // on clicking start increments value of count and overrides prev by 1.
+             document.getElementById('counter').innerHTML=count; // shows visible value to actual value of count
+       },1000); //after every 1s
+       document.getElementById('start').disabled=true; // After starting we cannot again click on start to avoid abnormal behavior
+        document.getElementById('reset').disabled=true; //After starting we directly cannot reset without stopping
+   });
+   
+   document.getElementById('stop').addEventListener('click',function(){
+        clearInterval(message); // First clears that updating effect
+        document.getElementById('counter').innerHTML=count; //just sets visible HTML currently incrmented count kind of pauses 
+        // If you set innerHTML to 0 it will set visible value to 0 but count increments from prev value
+        document.getElementById('start').disabled=false; // After stopping we can now again use start button to continue from current value.
+        document.getElementById('reset').disabled=false; // After stopping we can reset it to 0 using reset button.
+   });
+
+   document.getElementById('reset').addEventListener('click',function(){
+        document.getElementById('counter').innerHTML=0;  //Sets visible HTML to 0 this way count gets sets to 0 visibly.
+        count=0; // For safety reset actual value to 0
+        /* In case if InnerHTML is set to 0 on stopping if we don't set count to 0 and reset then
+        on starting again it will start incrementing from actual count value not from 0 because
+        count was actually holding some different value that's why for safety we set count=0 here
+        to make count work back from 0 even if we forget to set innerHTML to count */
+        document.getElementById('start').disabled=false; //after resetting we can now again click on start button to start from 0.
+   });
+
+</script>
+</html>
