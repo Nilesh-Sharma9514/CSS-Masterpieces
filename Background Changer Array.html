@@ -1,0 +1,106 @@
+<!--
+Online HTML, CSS and JavaScript editor to run code online.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Changer</title>
+</head>
+<style>
+  #container{
+    width:100%;
+    height:97vh;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  button{
+    border-radius:10px;
+    width:20%;
+    height:10%;
+    font-size:10pt;
+    font-family:Arial,Helvatics, sans-serif;
+    font-weight:bold;
+    border:1px solid white;
+  }
+</style>
+<body>
+  <div id="container">
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+  </div>
+</body>
+<script>
+  let x;
+  let n=prompt('Total Colors?');
+  let color;
+  let index;
+  let randomColors=["mistyrose","palevioletred","lemonchiffon","silver","darkmagenta","teal","navy","peru","sienna"]
+  let reColor;
+  let colors=[];
+  for(let i=0;i<n;i++){
+    color=prompt(`Enter Color ${i+1}`);
+    if(color==""||color==" "||(!isNaN(color))){
+      alert(`${color} color doesn't exists`);
+      reColor=prompt("Renter the color you want");
+      if(reColor==""||reColor==" "||(!isNaN(reColor))){
+        index=Math.floor((Math.random()*(11-0)+0));
+        reColor=randomColors[index];
+        alert(`You will like ${reColor} !`);
+        colors.push(reColor);
+      }
+      else{
+        colors.push(reColor);
+      }
+    }
+    else{
+    colors.push(color);
+    }
+  }
+  alert("Colors Filled !");
+  let count=0;
+  document.querySelector('#start').addEventListener('click',function(){
+
+    document.querySelector('body').style.backgroundColor=colors[count];
+    x=setInterval(function(){
+      if(count<colors.length){
+        document.querySelector('body').style.backgroundColor=colors[count];
+        count++;
+      }
+      else{
+        count=0;
+        document.querySelector('body').style.backgroundColor=colors[count];
+      }
+    },1000);
+
+
+    document.querySelector('#start').disabled=true;
+
+    document.querySelector('#reset').disabled=true;
+  }) ;
+
+  document.querySelector('#stop').addEventListener('click',function(){
+    clearInterval(x);
+    document.querySelector('body').style.backgroundColor=colors[count];
+
+    document.querySelector('#start').disabled=false;
+
+    document.querySelector('#reset').disabled=false;
+  });
+
+
+  document.querySelector('#reset').addEventListener('click',function(){
+
+    document.querySelector('body').style.backgroundColor="white";
+    count=0;
+  });
+</script>
+</html>
