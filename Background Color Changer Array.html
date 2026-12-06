@@ -40,40 +40,16 @@ Online HTML, CSS and JavaScript editor to run code online.
 </body>
 <script>
   let x;
-  let n=prompt('Total Colors?');
-  let color;
-  let index;
-  let randomColors=["mistyrose","palevioletred","lemonchiffon","silver","darkmagenta","teal","navy","peru","sienna"]
-  let reColor;
-  let colors=[];
-  for(let i=0;i<n;i++){
-    color=prompt(`Enter Color ${i+1}`);
-    if(color==""||color==" "||(!isNaN(color))){
-      alert(`${color} color doesn't exists`);
-      reColor=prompt("Renter the color you want");
-      if(reColor==""||reColor==" "||(!isNaN(reColor))){
-        index=Math.floor((Math.random()*(11-0)+0));
-        reColor=randomColors[index];
-        alert(`You will like ${reColor} !`);
-        colors.push(reColor);
-      }
-      else{
-        colors.push(reColor);
-      }
-    }
-    else{
-    colors.push(color);
-    }
-  }
-  alert("Colors Filled !");
+  let colors=["firebrick","navy","lemonchiffon","darkmagenta","green"];
   let count=0;
   document.querySelector('#start').addEventListener('click',function(){
 
     document.querySelector('body').style.backgroundColor=colors[count];
     x=setInterval(function(){
       if(count<colors.length){
-        document.querySelector('body').style.backgroundColor=colors[count];
         count++;
+        document.querySelector('body').style.backgroundColor=colors[count];
+
       }
       else{
         count=0;

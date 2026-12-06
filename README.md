@@ -15,6 +15,6 @@
 12. ToDo List Project.html - Created a ToDo List using HTML CSS JS with add and delete item functionality using DOM.
 13. Digital Clock.html - Created a Digital Clock using HTML CSS JS and DOM.
 14. HTML Perfect Counter.html - Created a HTML Counter using HTML CSS Js and DOM with button disabling.
-15. BMI Calculator -  Created a BMI Calculator using HTML CSS JS and DOM.
-16. Background Changer - Created Background Changer using HTML CSS JS and DOM.
-17. Background Changer Array - Picks Color as you enter in array, picks mistaken colors randomly
+15. BMI Calculator.html -  Created a BMI Calculator using HTML CSS JS and DOM.
+16. Background Color Changer Buttons.html - Created Background Changer using HTML CSS JS and DOM, with buttons for each color.
+17. Background Color Changer Array.html - Changes color on start stop and reset, from array of colors.
