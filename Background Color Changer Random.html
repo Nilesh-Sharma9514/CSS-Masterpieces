@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Background Changer</title>
+</head>
+<style>
+  #container{
+    width:100%;
+    height:97vh;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  button{
+    border-radius:10px;
+    color:rgb(0, 0, 0);
+    width:20%;
+    height:10%;
+    font-size:10pt;
+    font-family:Arial,Helvatics, sans-serif;
+    font-weight:bold;
+    border:1px solid white;
+  }
+</style>
+<body>
+  <div id="container">
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+  </div>
+</body>
+<script>
+
+let r;
+let g;
+let b;
+let currentColor="white";
+let pickEvent;
+document.querySelector('#start').addEventListener('click',function(){
+   pickEvent=setInterval(function(){
+    r=Math.floor(Math.random()*(256-0)+0);
+    g=Math.floor(Math.random()*(256-0)+0);
+    b=Math.floor(Math.random()*(256-0)+0);
+    currentColor=`rgb(${r},${g},${b})`;
+         document.querySelector('body').style.backgroundColor=currentColor;
+         console.log(currentColor);
+   },1000);
+   document.querySelector('#start').disabled=true;
+   document.querySelector('#reset').disabled=true;
+
+  }); 
+  
+  document.querySelector('#stop').addEventListener('click',function(){
+     clearInterval(pickEvent);
+      document.querySelector('body').style.backgroundColor=currentColor;
+      document.querySelector('#start').disabled=false;
+      document.querySelector('#reset').disabled=false;
+  }); 
+
+
+   document.querySelector('#reset').addEventListener('click',function(){
+       clearInterval(pickEvent);
+      document.querySelector('body').style.backgroundColor="white";
+      currentColor=`rgb(${255},${255},${255})`;
+      document.querySelector('#start').disabled=false;
+      document.querySelector('#stop').disabled=false;
+      document.querySelector('#reset').disabled=false;
+  }); 
+  
+   
+</script>
+</html>

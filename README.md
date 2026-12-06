@@ -19,3 +19,4 @@
 16. Background Color Changer Buttons.html - Created Background Changer using HTML CSS JS and DOM, with buttons for each color.
 17. Background Color Changer Array.html - Changes color on start stop and reset, from array of colors.
 18. Background Color Changer User Defined.html - Allows user to choose colors, selects random if not reentered correctly.
+19. Background Color Changer Random.html - Randomly changes the colors by picking random rgb values.
