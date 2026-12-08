@@ -20,3 +20,4 @@
 17. Background Color Changer Array.html - Changes color on start stop and reset, from array of colors.
 18. Background Color Changer User Defined.html - Allows user to choose colors, selects random if not reentered correctly.
 19. Background Color Changer Random.html - Randomly changes the colors by picking random rgb values.
+20. Preview Player.html - Plays the preview of the song using apple i tunes api with help of fetch();
