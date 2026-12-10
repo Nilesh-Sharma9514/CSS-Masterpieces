@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview Player</title>
+    <style>
+        #container{
+            width:100%;
+            height:97dvh;
+            border-radius:10px;
+            background-color:firebrick;
+            display:flex;
+            justify-content:center;
+            flex-direction:column;
+            align-items:center;
+            font-family:Arial, Helvetica, sans-serif;
+            font-size:12pt;
+            color:white;
+        }
+
+        #music-box{
+            width:60%;
+            height:60%;
+            background-color:white;
+            color:black;
+            border-radius:10px;
+            display:flex;
+            justify-content:center;
+            flex-direction:column;
+        }
+
+        #image-box{
+            width:100%;
+            height:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        #audio-box{
+            width:100%;
+            height:30%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color:red;
+        }
+
+        #details{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:monospace;
+            width:100%;
+            height:10%;
+            background-color:red;
+            color:white;
+            font-weight:bold;
+        }
+
+        #loader{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background-color:red;
+            width:100%;
+            height:10%;
+        }
+       
+        audio{
+            width:100%;
+            height:100%;
+            margin:2%;
+        }
+        button{
+            width:200px;
+            height:100%;
+            border-radius:20px;
+            font-family:Arial, Helvetica, sans-serif;
+            font-size:10pt;
+            font-weight:bold;
+            background-color:black;
+            color:white;
+            border:1px solid white;
+            margin-bottom:1%;
+        }
+
+        marquee{
+            margin:2%;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>Preview Player</h1>
+         <div id="music-box">
+             <div id="image-box">
+                 <img 
+                 src="https://user70445.na.imgto.link/public/20261208/35d49115ee19cd22c63fe292-main.avif"
+                  />
+             </div>
+             <div id="audio-box">
+                 <audio controls controlsList="nodownload"></audio>
+             </div>
+             <div id="details">
+                <marquee speed="80">Streaming songs using 30s Preview using Apple i Tunes API</marquee>
+             </div>
+             <div id="loader">
+                <button id="choose">Select</button>
+             </div>
+         </div>
+    </div>
+</body>
+<script>
+    let artist;
+    let song;
+    
+
+     document.getElementById('choose').addEventListener('click',function(){
+        song=prompt('What You Want To Listen ?');
+        artist=prompt('Enter Artist Name');
+         loadSong(song,artist);
+     });
+
+      function loadSong(Track,Artist){
+        let search=encodeURIComponent(`${Track} ${Artist}`);
+        document.querySelector('.music-script')?.remove();
+        let musicScript=document.createElement('script');
+        musicScript.className='music-script';
+        musicScript.src='https://itunes.apple.com/search?entity=song&limit=1&callback=response&term='+search;
+        document.querySelector('body').appendChild(musicScript)
+     }
+
+    function response(data){
+       try{
+        let item=data.results[0];
+        document.querySelector('audio').src=data.results[0].previewUrl;;
+        document.querySelector('marquee').innerHTML=`Song: ${item.trackName} Artist: ${item.artistName}`;
+       }
+       catch(error){
+          console.log(error,"Song not found");
+          document.querySelector('marquee').innerHTML="Song Not Found !";
+          document.querySelector('audio').src="";
+       } 
+     }
+
+</script>
+</html>
