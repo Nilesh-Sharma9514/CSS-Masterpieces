@@ -142,11 +142,11 @@
         console.log(item.previewUrl);
         let url=item.previewUrl;
         document.querySelector('audio').src=url;
-        document.querySelector('marquee').innerHTML=`Song: ${item.trackName} Artist: ${item.artistName}`;
+        document.querySelector('marquee').innerHTML=`Streaming 30-second song previews via Apple iTunes Search API — provided courtesy of iTunes. Song: ${item.trackName} Artist: ${item.artistName}`;
       }
       catch(error){
         console.log(error," Song Not Found");
-        document.querySelector('marquee').innerHTML="Song Not Found !";
+        document.querySelector('marquee').innerHTML="Streaming 30-second song previews via Apple iTunes Search API — provided courtesy of iTunes. Song Not Found !";
         document.querySelector('audio').src="";
       }
      }
